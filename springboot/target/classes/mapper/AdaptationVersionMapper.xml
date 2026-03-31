@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AdaptationVersionMapper">
+
+    <select id="selectAll" resultType="com.example.entity.AdaptationVersion">
+        select `adaptation_version`.*, user.name as userName, user.avatar as userAvatar
+        from `adaptation_version`
+        left join user on `adaptation_version`.user_id = user.id
+        <where>
+            <if test="goodsId != null"> and `adaptation_version`.goods_id = #{goodsId}</if>
+            <if test="userId != null"> and `adaptation_version`.user_id = #{userId}</if>
+            <if test="status != null"> and `adaptation_version`.status = #{status}</if>
+            <if test="parentId != null"> and `adaptation_version`.parent_id = #{parentId}</if>
+        </where>
+        order by `adaptation_version`.level ASC, `adaptation_version`.create_time ASC
+    </select>
+
+    <delete id="deleteById">
+        delete from `adaptation_version` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.AdaptationVersion" useGeneratedKeys="true" keyProperty="id">
+        insert into `adaptation_version`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="goodsId != null">goods_id,</if>
+            <if test="goodsName != null">goods_name,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="versionName != null">version_name,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="userAvatar != null">user_avatar,</if>
+            <if test="description != null">description,</if>
+            <if test="content != null">content,</if>
+            <if test="document != null">document,</if>
+            <if test="img != null">img,</if>
+            <if test="status != null">status,</if>
+            <if test="level != null">level,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="goodsName != null">#{goodsName},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="versionName != null">#{versionName},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="userAvatar != null">#{userAvatar},</if>
+            <if test="description != null">#{description},</if>
+            <if test="content != null">#{content},</if>
+            <if test="document != null">#{document},</if>
+            <if test="img != null">#{img},</if>
+            <if test="status != null">#{status},</if>
+            <if test="level != null">#{level},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.AdaptationVersion">
+        update `adaptation_version`
+        <set>
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="goodsName != null">
+                goods_name = #{goodsName},
+            </if>
+            <if test="parentId != null">
+                parent_id = #{parentId},
+            </if>
+            <if test="versionName != null">
+                version_name = #{versionName},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="userName != null">
+                user_name = #{userName},
+            </if>
+            <if test="userAvatar != null">
+                user_avatar = #{userAvatar},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="document != null">
+                document = #{document},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="adminComment != null">
+                admin_comment = #{adminComment},
+            </if>
+            <if test="reviewTime != null">
+                review_time = #{reviewTime},
+            </if>
+            <if test="reviewerId != null">
+                reviewer_id = #{reviewerId},
+            </if>
+            <if test="reviewerName != null">
+                reviewer_name = #{reviewerName},
+            </if>
+            <if test="level != null">
+                level = #{level},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

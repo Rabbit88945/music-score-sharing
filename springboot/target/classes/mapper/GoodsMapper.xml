@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GoodsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Goods">
+        select `goods`.*, `goods`.user_id, user.name as userName, category.name as categoryName,
+        (select count(*) from collect where collect.goods_id = goods.id) as collectCount,
+        (select count(*) from comment where comment.goods_id = goods.id) as commentCount
+        from `goods`
+        left join user on `goods`.user_id = user.id
+        left join category on `goods`.category_id = category.id
+        <where>
+            <if test="name != null"> and `goods`.name like concat('%', #{name}, '%')</if>
+            <if test="categoryId != null"> and `goods`.category_id = #{categoryId} </if>
+            <if test="status != null"> and `goods`.status = #{status} </if>
+            <if test="recommend != null"> and `goods`.recommend = #{recommend} </if>
+            <if test="difficulty != null"> and `goods`.difficulty = #{difficulty} </if>
+        </where>
+        <if test="orderBy != null and orderType != null">
+            order by 
+            <choose>
+                <when test="orderBy == 'sale_count'">`goods`.sale_count</when>
+                <when test="orderBy == 'collect_count'">collectCount</when>
+                <when test="orderBy == 'create_time'">`goods`.time</when>
+                <otherwise>`goods`.id</otherwise>
+            </choose>
+            <if test="orderType == 'desc'">desc</if>
+            <if test="orderType == 'asc'">asc</if>
+        </if>
+        <if test="orderBy == null or orderType == null">
+            order by `goods`.id desc
+        </if>
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Goods">
+        select `goods`.*, `goods`.user_id, user.name as userName, user.avatar as userAvatar,
+        (select count(*) from collect where collect.goods_id = goods.id) as collectCount
+        from `goods`
+        left join user on `goods`.user_id = user.id
+        where `goods`.id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultType="com.example.entity.Goods">
+        select `goods`.*, `goods`.user_id, user.name as userName, category.name as categoryName,
+        (select count(*) from collect where collect.goods_id = goods.id) as collectCount,
+        (select count(*) from comment where comment.goods_id = goods.id) as commentCount
+        from `goods`
+        left join user on `goods`.user_id = user.id
+        left join category on `goods`.category_id = category.id
+        <where>
+            <if test="name != null"> and `goods`.name like concat('%', #{name}, '%')</if>
+            <if test="categoryId != null"> and `goods`.category_id = #{categoryId} </if>
+            <if test="status != null"> and `goods`.status = #{status} </if>
+            <if test="recommend != null"> and `goods`.recommend = #{recommend} </if>
+            <if test="difficulty != null"> and `goods`.difficulty = #{difficulty} </if>
+            <if test="userId != null"> and `goods`.user_id = #{userId} </if>
+        </where>
+        <if test="orderBy != null and orderType != null">
+            order by 
+            <choose>
+                <when test="orderBy == 'sale_count'">`goods`.sale_count</when>
+                <when test="orderBy == 'collect_count'">collectCount</when>
+                <when test="orderBy == 'create_time'">`goods`.time</when>
+                <otherwise>`goods`.id</otherwise>
+            </choose>
+            <if test="orderType == 'desc'">desc</if>
+            <if test="orderType == 'asc'">asc</if>
+        </if>
+        <if test="orderBy == null or orderType == null">
+            order by `goods`.id desc
+        </if>
+    </select>
+
+    <delete id="deleteById">
+        delete from `goods` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Goods" useGeneratedKeys="true">
+        insert into `goods`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="img != null">img,</if>
+
+            <if test="description != null">description,</if>
+            <if test="content != null">content,</if>
+            <if test="store != null">store,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="status != null">status,</if>
+            <if test="views != null">views,</if>
+            <if test="saleCount != null">sale_count,</if>
+            <if test="time != null">time,</if>
+            <if test="recommend != null">recommend,</if>
+            <if test="document != null">document,</if>
+            <if test="difficulty != null">difficulty,</if>
+            <if test="userId != null">user_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="img != null">#{img},</if>
+
+            <if test="description != null">#{description},</if>
+            <if test="content != null">#{content},</if>
+            <if test="store != null">#{store},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="views != null">#{views},</if>
+            <if test="saleCount != null">#{saleCount},</if>
+            <if test="time != null">#{time},</if>
+            <if test="recommend != null">#{recommend},</if>
+            <if test="document != null">#{document},</if>
+            <if test="difficulty != null">#{difficulty},</if>
+            <if test="userId != null">#{userId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Goods">
+        update `goods`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="store != null">
+                store = #{store},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="views != null">
+                views = #{views},
+            </if>
+            <if test="saleCount != null">
+                sale_count = #{saleCount},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="recommend != null">
+                recommend = #{recommend},
+            </if>
+            <if test="document != null">
+                document = #{document},
+            </if>
+            <if test="difficulty != null">
+                difficulty = #{difficulty},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

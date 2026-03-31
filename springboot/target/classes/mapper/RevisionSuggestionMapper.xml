@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RevisionSuggestionMapper">
+
+    <select id="selectAll" resultType="com.example.entity.RevisionSuggestion">
+        select `revision_suggestion`.*, user.name as userName, user.avatar as userAvatar
+        from `revision_suggestion`
+        left join user on `revision_suggestion`.user_id = user.id
+        <where>
+            <if test="goodsId != null"> and `revision_suggestion`.goods_id = #{goodsId}</if>
+            <if test="userId != null"> and `revision_suggestion`.user_id = #{userId}</if>
+            <if test="status != null"> and `revision_suggestion`.status = #{status}</if>
+        </where>
+        order by `revision_suggestion`.create_time desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `revision_suggestion` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.RevisionSuggestion" useGeneratedKeys="true" keyProperty="id">
+        insert into `revision_suggestion`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="goodsId != null">goods_id,</if>
+            <if test="goodsName != null">goods_name,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="userAvatar != null">user_avatar,</if>
+            <if test="content != null">content,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="goodsName != null">#{goodsName},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="userAvatar != null">#{userAvatar},</if>
+            <if test="content != null">#{content},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.RevisionSuggestion">
+        update `revision_suggestion`
+        <set>
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="goodsName != null">
+                goods_name = #{goodsName},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="userName != null">
+                user_name = #{userName},
+            </if>
+            <if test="userAvatar != null">
+                user_avatar = #{userAvatar},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="adminComment != null">
+                admin_comment = #{adminComment},
+            </if>
+            <if test="reviewTime != null">
+                review_time = #{reviewTime},
+            </if>
+            <if test="reviewerId != null">
+                reviewer_id = #{reviewerId},
+            </if>
+            <if test="reviewerName != null">
+                reviewer_name = #{reviewerName},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
